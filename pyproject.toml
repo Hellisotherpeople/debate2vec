@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "debate2vec"
+version = "0.2.0"
+description = "Word vectors and card clustering tools for competitive debate evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Allen Roush" }]
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+gensim = ["gensim>=4.3"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+debate2vec = "fast_text_debate:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["card_clustering.py", "fast_text_debate.py"]
